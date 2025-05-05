@@ -21,7 +21,7 @@ npm install @rozetkapay/rozetka-pay-sdk-react-native
 The RozetkaPay SDK relies on native libraries for platform-specific functionality. Below are the libraries used under the hood:
 
 - **iOS**: [RozetkaPay iOS SDK](https://github.com/rozetkapay/ios-sdk)  
-  Version: `N/A`
+  Version: `0.1.1`
 
 - **Android**: [RozetkaPay Android SDK](https://github.com/rozetkapay/android-sdk)  
   Version: `0.1-alpha04`
