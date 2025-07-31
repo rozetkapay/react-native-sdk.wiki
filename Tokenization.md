@@ -39,13 +39,26 @@ The `startTokenization` function returns a `Promise` that resolves to a `Tokeniz
 
 ### `Complete` – Successful Tokenization
 
-The result contains a `tokenizedCard` object with:
+The result contains a `tokenizedCard` object with the following structure:
 
-- `token`: The secure token representing the card.
-- `bin`: The Bank Identification Number (first 6 digits).
-- `last4`: The last 4 digits of the card number.
-- `expiryMonth`: The card's expiration month.
-- `expiryYear`: The card's expiration year.
+#### `TokenizedCard` Properties
+
+| Property   | Type        | Required | Description                                    |
+|------------|-------------|----------|------------------------------------------------|
+| `token`    | `string`    | Yes      | The secure token representing the card.       |
+| `name`     | `string`    | No       | Optional name associated with the card.       |
+| `cardInfo` | `CardInfo`  | No       | Additional card information (if available).   |
+
+#### `CardInfo` Properties
+
+| Property        | Type     | Required | Description                                           |
+|-----------------|----------|----------|-------------------------------------------------------|
+| `maskedNumber`  | `string` | No       | Masked card number (e.g., "**** **** **** 1234").   |
+| `expiresAt`     | `string` | No       | Card expiration date (e.g. "12/26").                                 |
+| `paymentSystem` | `string` | No       | Payment system name (e.g., "Visa", "Mastercard").   |
+| `bank`          | `string` | No       | Issuing bank name.                                    |
+| `isoA3Code`     | `string` | No       | ISO A3 country code of the issuing bank.             |
+| `cardType`      | `string` | No       | Type of card (e.g., "debit", "credit").              |
 
 ### `Failed` – Tokenization Error
 
@@ -83,7 +96,26 @@ const handleTokenization = async () => {
     switch (result.type) {
       case 'Complete':
         console.log('Tokenization successful:', result.tokenizedCard);
-        const token = result.tokenizedCard.token;
+        const { token, name, cardInfo } = result.tokenizedCard;
+        
+        // Access the secure token
+        console.log('Token:', token);
+        
+        // Access optional card name
+        if (name) {
+          console.log('Card name:', name);
+        }
+        
+        // Access card information if available
+        if (cardInfo) {
+          console.log('Masked number:', cardInfo.maskedNumber);
+          console.log('Expires at:', cardInfo.expiresAt);
+          console.log('Payment system:', cardInfo.paymentSystem);
+          console.log('Bank:', cardInfo.bank);
+          console.log('Country:', cardInfo.isoA3Code);
+          console.log('Card type:', cardInfo.cardType);
+        }
+        
         // Store or process the token as needed
         break;
       case 'Failed':
@@ -99,5 +131,26 @@ const handleTokenization = async () => {
     console.error('Tokenization error:', error);
     // Handle unexpected exceptions
   }
+};
+```
+
+## TypeScript Types
+
+For TypeScript users, the complete type definitions are:
+
+```ts
+export type TokenizedCard = {
+  token: string;
+  name?: string;
+  cardInfo?: CardInfo;
+};
+
+export type CardInfo = {
+  maskedNumber?: string;
+  expiresAt?: string;
+  paymentSystem?: string;
+  bank?: string;
+  isoA3Code?: string;
+  cardType?: string;
 };
 ```
