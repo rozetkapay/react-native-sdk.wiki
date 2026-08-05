@@ -4,7 +4,7 @@
 
 [![NPM Version](https://img.shields.io/npm/v/%40rozetkapay%2Frozetka-pay-sdk-react-native)](https://www.npmjs.com/package/@rozetkapay/rozetka-pay-sdk-react-native)
 
-The RozetkaPay SDK makes adding a smooth payment experience to your React Native application easy. Our SDK offers customizable UI components for securely collecting card details and supports complete payment flows, including Google Pay/Apple Pay, for seamless transactions.
+The RozetkaPay SDK makes adding a smooth payment experience to your React Native application easy. Our SDK offers customizable UI components for securely collecting card details and supports complete payment flows, including native Google Pay/Apple Pay buttons, for seamless transactions.
 
 ## Installation
 
@@ -21,10 +21,10 @@ npm install @rozetkapay/rozetka-pay-sdk-react-native
 The RozetkaPay SDK relies on native libraries for platform-specific functionality. Below are the libraries used under the hood:
 
 - **iOS**: [RozetkaPay iOS SDK](https://github.com/rozetkapay/ios-sdk)  
-  Version: `0.3.1`
+  Version: `0.3.13`
 
 - **Android**: [RozetkaPay Android SDK](https://github.com/rozetkapay/android-sdk)  
-  Version: `0.3.4`
+  Version: `0.3.13`
 
 These libraries are integrated seamlessly into the React Native SDK to provide a consistent and reliable payment experience across platforms.
 
